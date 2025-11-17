@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>repEAT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #fffaf3;
+      color: #333;
+    }
+
+    /* Cabeçalho */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+    }
+
+    .logo img {
+      height: 100px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: linear-gradient(90deg, #c0392b, #e67e22);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 15px 25px;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* Abas */
+    .tab {
+      display: none;
+      padding: 180px 10% 60px;
+      min-height: 100vh;
+      animation: fade 0.4s ease;
+    }
+
+    .tab.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #home {
+      background: #fffaf3;
+    }
+
+    #planos {
+      background: #fdf0e0;
+    }
+
+    #como-funciona {
+      background: #ffe6cc;
+    }
+
+    #home h1 {
+      font-size: 2.2em;
+      margin-bottom: 25px;
+      color: #c0392b;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    h2 {
+      color: #c0392b;
+      margin-top: 40px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    #home h3 {
+      text-align: left !important;
+      color: #c0392b;
+    }
+
+    p {
+      font-size: 1.2em;
+      line-height: 1.6em;
+      margin-bottom: 20px;
+      text-align: justify;
+      color: #444;
+    }
+
+    .citacao {
+      text-align: center;
+      font-style: italic;
+      font-size: 1.3em;
+      color: #c0392b;
+      margin: 40px 0;
+    }
+
+    /* PLANOS */
+    .planos-intro {
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto 50px;
+      font-size: 1.2em;
+      color: #444;
+    }
+
+    .planos-opcoes {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .plano-box {
+      width: 420px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 30px;
+      transition: transform 0.3s;
+    }
+
+    .plano-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .plano-box img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .plano-box h2 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .plano-box p {
+      text-align: center;
+    }
+
+    .plano-box button {
+      margin-top: 15px;
+      background: linear-gradient(90deg, #e67e22, #c0392b);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: opacity 0.3s;
+    }
+
+    .plano-box button:hover {
+      opacity: 0.8;
+    }
+
+    .plano-detalhe {
+      display: none;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .plano-detalhe.active {
+      display: block;
+    }
+
+    .plano-detalhe img {
+      width: 100%;
+      height: 300px;
+      object-fit: contain;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    /* LOGOS DAS MARCAS */
+    .marcas-container {
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      margin-bottom: 25px;
+    }
+
+    .marcas-container img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+    }
+    
+    /* NOVO: Galeria de Clientes */
+    .galeria-clientes-wrapper {
+      margin-top: 60px;
+      text-align: center;
+    }
+
+    .galeria-clientes-wrapper h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2em;
+    }
+
+    .galeria-clientes {
+      display: flex;
+      overflow-x: auto; /* Adiciona barra de rolagem horizontal se necessário */
+      gap: 20px;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      margin-bottom: 40px;
+      -webkit-overflow-scrolling: touch; /* Melhora a rolagem em iOS */
+    }
+
+    .galeria-clientes img {
+      min-width: 300px; /* Largura mínima para cada imagem na rolagem */
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .galeria-clientes img:hover {
+      transform: scale(1.03);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: linear-gradient(90deg, #f39c12, #e74c3c);
+      color: white;
+      font-weight: 500;
+    }
+
+    .como-lista {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.2em;
+      line-height: 1.8em;
+    }
+    
+    /* Media Query para Responsividade em dispositivos menores */
+    @media (max-width: 768px) {
+      /* Ajusta o padding da aba para o cabeçalho fixo */
+      .tab {
+        padding: 160px 5% 40px; 
+      }
+
+      /* Reduz o tamanho da fonte do título principal */
+      #home h1 {
+        font-size: 1.6em;
+        white-space: normal;
+      }
+      
+      /* Ajusta o tamanho e largura da imagem na galeria para telas menores */
+      .galeria-clientes img {
+        min-width: 200px;
+        height: 200px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="imagens/logo 2 png.png" alt="Logo repEAT">
+    </div>
+
+    <nav>
+      <a onclick="abrirAba('home')">Home</a>
+      <a onclick="abrirAba('planos')">Planos & Assinaturas</a>
+      <a onclick="abrirAba('como-funciona')">Como Funciona</a>
+    </nav>
+  </header>
+
+  <section id="home" class="tab active">
+
+    <h1>Repeat — a box de snacks que você vai querer repetir todo mês.</h1>
+
+    <p>Descubra novos sabores, marcas incríveis e experiências gastronômicas únicas a cada entrega, tudo isso, sem sair de casa!</p>
+
+    <p><strong>Quem prova, repete!</strong> Nossos assinantes já vivem essa experiência todo mês.  
+    Veja os momentos de quem recebe a box Repeat e compartilha suas descobertas de sabor.</p>
+
+    <div class="citacao">| Porque comer é bom — mas descobrir novos sabores é ainda melhor. 😋 |</div>
+
+    <h2>Quem somos nós?</h2>
+    <p>A Repeat nasceu para transformar momentos de petiscar, para muito além da fome, em um momento de socialização, de descobertas e surpresas...</p>
+
+    <h2>Missão, Visão e Valores</h2>
+     <h3>Missão</h3>
+    <p>Levar novas experiências gastronômicas a cada entrega, conectando pessoas ao prazer de descobrir novos sabores e marcas, tornando o momento de petiscar em uma aventura divertida e inesperada.</p>
+
+    <h3>Visão</h3>
+    <p>Ser reconhecida como a principal marca de assinatura de snacks no Brasil, referência em inovação, variedade e descoberta de novos sabores — conectando marcas e consumidores de forma criativa.</p>
+
+    <h3>Valores</h3>
+    <p>• <strong>Curiosidade:</strong> acreditamos que experimentar o novo é o primeiro passo para descobrir do que gostamos.<br>
+       • <strong>Qualidade:</strong> selecionamos produtos com cuidado para garantir sabor e boas experiências.<br>
+       • <strong>Diversão:</strong> cada caixa é uma surpresa que transforma o comum em algo empolgante.<br>
+       • <strong>Conexão:</strong> valorizamos parcerias com marcas e produtores que compartilham nossa paixão por inovação.<br>
+       • <strong>Transparência:</strong> agimos com ética e respeito com clientes e parceiros.
+    </p>
+    
+    <div class="galeria-clientes-wrapper">
+      <h2>Nossos Clientes Amam!</h2>
+      <div class="galeria-clientes">
+        <img src="imagens/imagem 1.jpeg" alt="Cliente satisfeito abrindo sua box repEAT">
+        <img src="imagens/imagem 2.jpeg" alt="Snacks da box repEAT sendo degustados">
+        <img src="imagens/imagem 3.jpeg" alt="Foto de um unboxing da box repEAT">
+        <img src="imagens/imagem 4.jpeg" alt="Cliente com a box repEAT e seus snacks favoritos">
+        <img src="imagens/imagem 5.jpeg" alt="Variedade de snacks da box repEAT">
+        <img src="imagens/imagem 6.jpeg" alt="Foto divertida de cliente com a box repEAT">
+      </div>
+    </div>
+  </section>
+
+  <section id="planos" class="tab">
+    <h1>Planos & Assinaturas</h1>
+
+    <p class="planos-intro">
+      Sabemos que cada paladar é único...
+    </p>
+
+    <div class="planos-opcoes">
+      <div class="plano-box">
+        <h2>Plano Clássico</h2>
+        <img src="imagens/caixa repEAT.png" alt="Plano Clássico">
+        <p><strong>Valor: R$39,90</strong></p>
+        <button onclick="mostrarDetalhe('classico')">Quer saber a diferença? Clique aqui!</button>
+      </div>
+
+      <div class="plano-box">
+        <h2>Plano Premium</h2>
+        <img src="imagens/caixa repEAT.png" alt="Plano Premium">
+        <p><strong>Valor: R$69,90</strong></p>
+        <button onclick="mostrarDetalhe('premium')">Quer saber a diferença? Clique aqui!</button>
+      </div>
+    </div>
+
+    <p style="text-align:center; font-weight:bold; color:#c0392b;">Atenção!</p>
+
+    <div id="detalhe-classico" class="plano-detalhe">
+      <h2>Plano Clássico</h2>
+      <img src="imagens/caixa repEAT.png" alt="Imagem Plano Clássico">
+
+      <p>Nosso plano Clássico é composto somente por marcas nacionais...</p>
+
+      <h3>Marcas Parceiras</h3>
+
+      <div class="marcas-container">
+        <img src="imagens/marca 1.png">
+        <img src="imagens/marca 2.png">
+        <img src="imagens/marca 3.png">
+        <img src="imagens/marca 4.png">
+        <img src="imagens/marca 5.png">
+        <img src="imagens/marca 6.png">
+        <img src="imagens/marca 7.png">
+        <img src="imagens/marca 8.png">
+        <img src="imagens/marca 9.png">
+        <img src="imagens/marca 10.png">
+        <img src="imagens/marca 11.png">
+        <img src="imagens/marca 12.png">
+        <img src="imagens/marca 13.png">
+        <img src="imagens/marca 14.png">
+      </div>
+    </div>
+
+    <div id="detalhe-premium" class="plano-detalhe">
+      <h2>Plano Premium</h2>
+      <img src="imagens/caixa repEAT.png" alt="Imagem Plano Premium">
+
+      <p>Nosso plano Premium é composto por marcas nacionais e internacionais...</p>
+
+      <h3>Marcas Internacionais</h3>
+
+      <div class="marcas-container">
+        <img src="imagens/marca 16.png">
+        <img src="imagens/marca 17.png">
+        <img src="imagens/marca 18.png">
+        <img src="imagens/marca 19.png">
+        <img src="imagens/marca 20.png">
+        <img src="imagens/marca 21.png">
+        <img src="imagens/marca 22.png">
+        <img src="imagens/marca 23.png">
+        <img src="imagens/marca 24.png">
+        <img src="imagens/marca 25.png">
+        <img src="imagens/marca 26.png">
+        <img src="imagens/marca 27.png">
+        <img src="imagens/marca 28.png">
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona" class="tab">
+    <h1>Como Funciona?</h1>
+
+    <div class="como-lista">
+      <p>1️⃣ Você escolhe qual plano deseja...</p>
+      <p>2️⃣ Conte-nos quais são suas marcas preferidas ou quais gostaria de conhecer.</p>
+  <p>3️⃣ Nos conte se possui alguma restrição alimentar ou alérgica.</p>
+  <p>4️⃣ Selecione seu endereço e forma de pagamento.</p>
+  <p>5️⃣ Receba sua box surpresa todos os meses.</p>
+  <p>6️⃣ Experimente, divirta-se e… Repeat!</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 repEAT — Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    function abrirAba(abaId) {
+      document.querySelectorAll('.tab').forEach(aba => aba.classList.remove('active'));
+      document.getElementById(abaId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function mostrarDetalhe(tipo) {
+      document.querySelectorAll('.plano-detalhe').forEach(div => div.classList.remove('active'));
+      document.getElementById('detalhe-' + tipo).classList.add('active');
+      window.scrollTo({ top: document.getElementById('detalhe-' + tipo).offsetTop - 100, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
